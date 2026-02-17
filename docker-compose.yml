@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:8080"
+    environment:
+      - PORT=8080
+      - DATABASE_PATH=/data/robot.db
+      - FRONTEND_URL=http://localhost:3000
+    volumes:
+      - robot-data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:3001
+    ports:
+      - "3000:8080"
+    depends_on:
+      - backend
+
+volumes:
+  robot-data:
